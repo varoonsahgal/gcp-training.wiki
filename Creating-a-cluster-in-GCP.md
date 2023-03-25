@@ -2,7 +2,7 @@
 
 1. Grab the project ID
 2. Go to cloud shell and type “gcloud config set project <your-project-id>”
-V: when i ran this command in cloudshell - it said that it had to grant access to cloudshell (IAM) - will we have to do that with the accounts that are going to be used in the class??
+Note that when you run this command in cloudshell - it may say that it has to grant access to cloudshell (IAM).
 
 3. Now that we’ve set the project context in cloudshell we want to connect to the k8s cluster so that we can deploy microservices to it!
 
@@ -36,7 +36,7 @@ This command will create  a deployment based off a pre-existing image:
 
 7. To summarize: to create the cluster we use glcoud commands, however to deploy the microservice we use kubectl (cloud neutral) - so basically, different commands for different things!
 
-To expose the microservice - in other words to give us an actual endpoint that can be visited we can run this command (expose deployment) via kubectl - note that this will also create a loadbalancer (V: is loadbalancer a separate entity in k8s?? How is it diff than a service??)
+To expose the microservice - in other words to give us an actual endpoint that can be visited we can run this command (expose deployment) via kubectl - note that this will also create a loadbalancer, which is a type of service
 
 ```
 kubectl expose deployment hello-world-rest-api --type=LoadBalancer --port=8080
@@ -58,3 +58,18 @@ Then, you can also access the IP via the browser
 9. So, deployments allow us to deploy a microservice (a Docker image) - v: clarify that one Docker image per microservice typically
 And services allow us to expose the microservice to the outside world!
 (reference here: https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer/):
+
+```
+apiVersion: v1
+kind: Service
+metadata:
+  name: example-service
+spec:
+  selector:
+    app: example
+  ports:
+    - port: 8765
+      targetPort: 9376
+  type: LoadBalancer
+```
+
