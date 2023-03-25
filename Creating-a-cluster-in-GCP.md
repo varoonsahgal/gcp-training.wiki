@@ -28,15 +28,24 @@ V: add image here…
 ￼
 
 
-2. Then, let’s do some work from Google Cloud shell
-Go to cloud shell and type “gcloud config set project <your-project-id>”
+2. Then, let’s do some work from Google Cloud shell - open it up and click on terminal:
+
+Go to cloud shell and type “gcloud config set project <your-project-id>” - this will set the context to our GCP project and we will work from there.
+
+<img width="1330" alt="Screen Shot 2023-03-25 at 2 58 53 PM" src="https://user-images.githubusercontent.com/25653204/227736291-49fec3a7-75c1-4120-9c00-83a7e2df4cdd.png">
+
 Note that when you run this command in cloudshell - it may say that it has to grant access to cloudshell (IAM).
 
 3. Now that we’ve set the project context in cloudshell we want to connect to the k8s cluster so that we can deploy microservices to it!
 
 4. To connect to the cluster, go to the cluster and click on the 3 dots at the end, then click on connect:
 
-<img width="585" alt="Screen Shot 2023-03-25 at 1 00 11 PM" src="https://user-images.githubusercontent.com/25653204/227731236-f21548f5-c190-4cfa-b4e9-1d5567ea2592.png">
+<img width="1339" alt="Screen Shot 2023-03-25 at 3 03 34 PM" src="https://user-images.githubusercontent.com/25653204/227736483-16415fbd-0094-4cb8-8a76-9ab4dc284130.png">
+
+Then, grab the command given here to actually connect:
+
+<img width="1019" alt="Screen Shot 2023-03-25 at 3 04 00 PM" src="https://user-images.githubusercontent.com/25653204/227736498-85eaae18-5657-4af3-804c-0c7cfd0f2ccc.png">
+
 
 The command to connect is then displayed - something like:
 
@@ -49,28 +58,31 @@ kubeconfig entry generated for varoon-cluster.”
 
 What does that mean - what is kubeconfig?
 
-Kubernetes uses a YAML file called kubeconfig to store cluster authentication information for kubectl . By default, the file is saved at $HOME/.kube in cloud shell
+Kubernetes uses a YAML file called kubeconfig to store cluster authentication information for the kubectl CLI. By default, the file is saved at $HOME/.kube in cloud shell
 
 
-
-6. Now let's try to deploy the microservice to K8s - 
+6. Now let's try to deploy an application - basically a micro-service - to K8s. 
 And in order to do that we need both a deployment and a service, which we covered before 
-This command will create  a deployment based off a pre-existing image:
-`kubectl create deployment hello-world-rest-api --image=in28min/hello-world-rest-api:0.0.1.RELEASE`
+
+This command will create  a deployment based off a pre-existing Docker image that I have created for you:
+
+```
+kubectl create deployment hello-world-rest-api --image=in28min/hello-world-rest-api:0.0.1.RELEASE
+```
 
 
-> Note that for some things you will use the gcloud containers commands - for example, to increase the node pool and for other things you would use the kubectl commands instead (like like to deploy a microservice to the cluster or expose the microservice to the external world) - kubectl is specific to k8s and we can use k8s in aws/azure as well, but gcloud is specific to google cloud and not applicable elsewhere of course
+> Why are we using both kubectl and gcloud commands?  Well, for some things you will use the gcloud containers commands. For example, to increase the node pool and for other things you would use the kubectl commands instead (like like to deploy a microservice to the cluster or expose the microservice to the external world).  kubectl is specific to k8s and we can use k8s in aws/azure as well, but gcloud is specific to google cloud and not applicable elsewhere of course
 
 
-7. To summarize: to create the cluster we use glcoud commands, however to deploy the microservice we use kubectl (cloud neutral) - so basically, different commands for different things!
+7. To summarize: to create the cluster we use gcloud commands, however to deploy the microservice we use kubectl (cloud neutral) - so basically, different commands for different things!
 
-To expose the microservice - in other words to give us an actual endpoint that can be visited we can run this command (expose deployment) via kubectl - note that this will also create a loadbalancer, which is a type of service
+To expose the microservice - in other words to give us an actual endpoint that can be visited we can run this command (expose deployment) via kubectl - note that this will also create a loadbalancer, which is a type of service.
 
 ```
 kubectl expose deployment hello-world-rest-api --type=LoadBalancer --port=8080
 ```
 
-Note that this command creates a K8s service basically (Even though it does not look like it).
+Note that this command creates a K8s service basically (even though it does not look like it).
 
 Note that at first the IP address for the service says <pending> b/c it takes about a minute to create it.
 
