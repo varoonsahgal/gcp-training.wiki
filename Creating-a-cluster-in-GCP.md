@@ -1,7 +1,9 @@
 1. To grab the project ID, follow these steps:
 
 Go to the Google Cloud Shell.
+
 Type the following command: `gcloud config set project <your-project-id>`
+
 Note: If you get an access error, you may need to grant access to Cloud Shell in IAM.
 
 2. After setting the project context in Cloud Shell, you need to connect to the Kubernetes cluster to deploy microservices to it. Here's how to do it:
