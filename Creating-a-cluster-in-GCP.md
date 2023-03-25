@@ -1,21 +1,51 @@
-1. To grab the project ID, follow these steps:
+## Connect to newly created k8s cluster from cloudshell in GCP
 
-Go to the Google Cloud Shell.
+1. Grab the project ID
+2. Go to cloud shell and type “gcloud config set project <your-project-id>”
+V: when i ran this command in cloudshell - it said that it had to grant access to cloudshell (IAM) - will we have to do that with the accounts that are going to be used in the class??
 
-Type the following command: `gcloud config set project <your-project-id>`
+3. Now that we’ve set the project context in cloudshell we want to connect to the k8s cluster so that we can deploy microservices to it!
 
-Note: If you get an access error, you may need to grant access to Cloud Shell in IAM.
+4. To connect to the cluster, go to the cluster and click on the 3 dots at the end, then click on connect:
 
-2. After setting the project context in Cloud Shell, you need to connect to the Kubernetes cluster to deploy microservices to it. Here's how to do it:
+<img width="585" alt="Screen Shot 2023-03-25 at 1 00 11 PM" src="https://user-images.githubusercontent.com/25653204/227731236-f21548f5-c190-4cfa-b4e9-1d5567ea2592.png">
 
-Go to the cluster and click on the three dots at the end.
-
-Click on "Connect".
-
-Copy the command that's displayed, which should look something like this:
+The command to connect is then displayed - something like:
 
 `gcloud container clusters get-credentials varoon-cluster --zone us-central1-c --project my-first-k8s-project-380700`
 
-Run this command in Cloud Shell. You can click on the option to run it in Cloud Shell.
+Then, you can run that command in a cloud shell  - the option should be there to click on so it will run it for you in a cloud shell
 
-3. When you run the command to connect to the cluster, it will fetch the cluster endpoint and authentication data. It will also generate a kubeconfig entry for the cluster. Kubeconfig is a YAML file that stores cluster authentication information for kubectl. By default, the file is saved at $HOME/.kube in Cloud Shell.
+5. When the command is run what happens?  Well, it says: “Fetching cluster endpoint and auth data.
+kubeconfig entry generated for varoon-cluster.”
+
+What does that mean - what is kubeconfig?
+
+Kubernetes uses a YAML file called kubeconfig to store cluster authentication information for kubectl . By default, the file is saved at $HOME/.kube in cloud shell
+
+
+
+6. Now let's try to deploy the microservice to K8s - 
+And in order to do that we need both a deployment and a service, which we covered before 
+This command will create  a deployment based off a pre-existing image:
+`kubectl create deployment hello-world-rest-api --image=in28min/hello-world-rest-api:0.0.1.RELEASE`
+
+
+> Note that for some things you will use the gcloud containers commands - for example, to increase the node pool and for other things you would use the kubectl commands instead (like like to deploy a microservice to the cluster or expose the microservice to the external world) - kubectl is specific to k8s and we can use k8s in aws/azure as well, but gcloud is specific to google cloud and not applicable elsewhere of course
+
+
+7. To summarize: to create the cluster we use glcoud, however to deploy micorservice we use kubectl (cloud neutral)
+Different commands for different things!
+To expose the microservice - in other words to give us an actual endpoint that can be visited we can run this command (expose deployment) via kubectl - note that this will also create a loadbalancer (V: is loadbalancer a separate entity in k8s?? How is it diff than a service??)
+```
+kubectl expose deployment hello-world-rest-api --type=LoadBalancer --port=8080
+Note that this creates a service basically (Even though it does NOT look like it) - the alternative is to create it via the manifest instead like so 
+Note that at first the IP address for the service says <pending> b/c it takes about a minute to create it
+Note that we can also do this `kubectl get services --watch` to keep an eye on the command - watch will keep running the same command intermittently (CTRL-C to get out of it!!)
+You can also send a curl request to the IP address of the service as well (V: can we visit via the browser also??)
+So, something like this - where we grab the external IP address and then append the 8080 to it as well: curl 34.173.79.153:8080
+Then, you can also access the IP via the browser
+V: clarify that manifest is the actual file - its our IAC, and better than command line
+So, deployments allow us to deploy a microservice (a Docker image) - v: clarify that one Docker image per microservice typically
+And services allow us to expose the microservice to the outside world!
+(reference here: https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer/):
