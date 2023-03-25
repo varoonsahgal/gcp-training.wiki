@@ -54,11 +54,10 @@ So, something like this - where we grab the external IP address and then append 
 Then, you can also access the IP via the browser
 
 
-<! -- V: clarify that manifest is the actual file - its our IAC, and better than command line -->
-9. So, deployments allow us to deploy a microservice (a Docker image) - v: clarify that one Docker image per microservice typically
-And services allow us to expose the microservice to the outside world!
-(reference here: https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer/):
+> Note that using a manifest is definitely better practice than the command line since it gives us IAC.
 
+
+This is what the service manifest would look like in yaml format - note the section that says LoadBalancer at the bottom:
 ```
 apiVersion: v1
 kind: Service
@@ -72,4 +71,5 @@ spec:
       targetPort: 9376
   type: LoadBalancer
 ```
+9. So, to summarize - deployments allow us to deploy a microservice (a Docker image, where the mapping is one microservice per Docker image), and services allow us to expose the microservice to the outside world!
 
