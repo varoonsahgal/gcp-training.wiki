@@ -2,16 +2,34 @@ Let's go ahead and create a cluster in GKE - we will go with the standard option
 
 <img width="663" alt="Screen Shot 2023-03-25 at 1 51 18 PM" src="https://user-images.githubusercontent.com/25653204/227733468-d0cbc66a-bf95-45a1-b002-bc16f4e10fc5.png">
 
-Leave all the defaults alone here:
+Leave all the defaults alone here - EXCEPT, change the name of the cluster to something like `<YourName-cluster>`
+
+V: add image here…
+
+> Note that selecting zonal cluster for location type will create a cluster in a single zone, so you will not have any redundancy.  That’s fine for our purposes here.
 
 
-> Note that selecting zonal cluster for location type will create a cluster 
+* Takes about 5 mins to create the clusters!!
+* By default it has 3 nodes in the cluster and 2 vCPUs each - so 6 total vCPU’s
+* Now we want to deploy microservices to the cluster
+
+
+
+￼
+
+
+
 
 ## Connect to newly created k8s cluster from cloudshell in GCP
 
 
-1. Grab the project ID
-2. Go to cloud shell and type “gcloud config set project <your-project-id>”
+1. Grab the project ID by clicking on the k8s project name up top:
+
+￼
+
+
+2. Then, let’s do some work from Google Cloud shell
+Go to cloud shell and type “gcloud config set project <your-project-id>”
 Note that when you run this command in cloudshell - it may say that it has to grant access to cloudshell (IAM).
 
 3. Now that we’ve set the project context in cloudshell we want to connect to the k8s cluster so that we can deploy microservices to it!
