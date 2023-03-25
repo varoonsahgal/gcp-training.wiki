@@ -51,6 +51,8 @@ The command to connect is then displayed - something like:
 
 `gcloud container clusters get-credentials varoon-cluster --zone us-central1-c --project my-first-k8s-project-380700`
 
+This command will retrieve the cluster credentials and save them locally in the cloud shell so that we can then execute commands against our cluster and create resources inside it going forward.
+
 Then, you can run that command in a cloud shell  - the option should be there to click on so it will run it for you in a cloud shell
 
 5. When the command is run what happens?  Well, it says: “Fetching cluster endpoint and auth data.
