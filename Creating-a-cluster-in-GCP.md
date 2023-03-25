@@ -1,4 +1,14 @@
+Let's go ahead and create a cluster in GKE - we will go with the standard option for now:
+
+<img width="663" alt="Screen Shot 2023-03-25 at 1 51 18 PM" src="https://user-images.githubusercontent.com/25653204/227733468-d0cbc66a-bf95-45a1-b002-bc16f4e10fc5.png">
+
+Leave all the defaults alone here:
+
+
+> Note that selecting zonal cluster for location type will create a cluster 
+
 ## Connect to newly created k8s cluster from cloudshell in GCP
+
 
 1. Grab the project ID
 2. Go to cloud shell and type “gcloud config set project <your-project-id>”
