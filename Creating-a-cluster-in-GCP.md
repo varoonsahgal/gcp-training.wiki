@@ -34,18 +34,27 @@ This command will create  a deployment based off a pre-existing image:
 > Note that for some things you will use the gcloud containers commands - for example, to increase the node pool and for other things you would use the kubectl commands instead (like like to deploy a microservice to the cluster or expose the microservice to the external world) - kubectl is specific to k8s and we can use k8s in aws/azure as well, but gcloud is specific to google cloud and not applicable elsewhere of course
 
 
-7. To summarize: to create the cluster we use glcoud, however to deploy micorservice we use kubectl (cloud neutral)
-Different commands for different things!
+7. To summarize: to create the cluster we use glcoud commands, however to deploy the microservice we use kubectl (cloud neutral) - so basically, different commands for different things!
+
 To expose the microservice - in other words to give us an actual endpoint that can be visited we can run this command (expose deployment) via kubectl - note that this will also create a loadbalancer (V: is loadbalancer a separate entity in k8s?? How is it diff than a service??)
+
 ```
 kubectl expose deployment hello-world-rest-api --type=LoadBalancer --port=8080
-Note that this creates a service basically (Even though it does NOT look like it) - the alternative is to create it via the manifest instead like so 
-Note that at first the IP address for the service says <pending> b/c it takes about a minute to create it
-Note that we can also do this `kubectl get services --watch` to keep an eye on the command - watch will keep running the same command intermittently (CTRL-C to get out of it!!)
-You can also send a curl request to the IP address of the service as well (V: can we visit via the browser also??)
-So, something like this - where we grab the external IP address and then append the 8080 to it as well: curl 34.173.79.153:8080
+```
+
+Note that this command creates a K8s service basically (Even though it does not look like it).
+
+Note that at first the IP address for the service says <pending> b/c it takes about a minute to create it.
+
+Note that we can also do this `kubectl get services --watch` to keep an eye on the command - watch will keep running the same command intermittently (use CTRL-C to get out of it).
+
+8. You can also send a curl request to the IP address of the service as well (V: can we visit via the browser also??)
+So, something like this - where we grab the external IP address and then append the 8080 to it as well: `curl 34.173.79.153:8080`
+
 Then, you can also access the IP via the browser
-V: clarify that manifest is the actual file - its our IAC, and better than command line
-So, deployments allow us to deploy a microservice (a Docker image) - v: clarify that one Docker image per microservice typically
+
+
+<! -- V: clarify that manifest is the actual file - its our IAC, and better than command line -->
+9. So, deployments allow us to deploy a microservice (a Docker image) - v: clarify that one Docker image per microservice typically
 And services allow us to expose the microservice to the outside world!
 (reference here: https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer/):
