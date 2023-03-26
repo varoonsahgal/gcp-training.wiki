@@ -18,7 +18,19 @@ Note: Replace <your-project-id> with the ID of your project.
 
 The gcloud command basically builds your application using the Dockerfile and creates the Docker image, and then puts the Docker image inside the GCR - the google container registry.
 
-Now, let's create a deployment.yaml file to deploy the app. Note: Replace <your-project-id> with the ID of your project:
+
+## Create a deployment.yaml file
+Now, let's create a deployment.yaml file to deploy the app. To create this file we can use the editor that comes built in with Cloud shell - just click on `Open editor` which you can see here in the top:
+
+<img width="1518" alt="Screen Shot 2023-03-25 at 11 53 49 PM" src="https://user-images.githubusercontent.com/25653204/227754385-0fbc51a1-d620-4eb8-9e58-49e23784a37a.png">
+
+This gives us a nice IDE that looks like this:
+
+<img width="1514" alt="Screen Shot 2023-03-25 at 11 55 36 PM" src="https://user-images.githubusercontent.com/25653204/227754437-59a6670e-700f-4ae0-ace0-e48d45f9bc3e.png">
+
+Create a new file in the same directory as the README-cloudshell.txt file and name it deployment.yaml:
+
+Note: Replace <your-project-id> with the ID of your project again:
 
 ```
 apiVersion: apps/v1
@@ -41,11 +53,31 @@ spec:
         - containerPort: 8080
 ```
 
-Create the deployment.
+Go back to the terminal  - type `cd ~ ` to go back to the home directory.  Then, `ls` to see that the `deployment.yaml` file is present.
 
-Create a load balancer service to expose the deployment.
+Now apply the deployment by doing a `kubectl apply -f deployment.yaml`.
 
-After a few minutes, an external IP should be provisioned for the service. View the service and external IP.
+Note that the deployment.yaml is grabbing the image from the GCR container registry - and it is able to do so because we just pushed the image there when we ran the `gcloud builds submit --tag gcr.io/<your-project-id>/flask-configmaps` command.
+
+
+Next, we want to expose our deployment - remember pods are not exposed by default! How do we expose a deployment? With `kubectl expose`, which will create a service for us.
+
+Run this command:
+
+```
+kubectl expose deployment flask-deployment --port=80 --target-port=8080 --type=LoadBalancer
+```
+Note that port 80 is the port on which the container runs internally and then 8080 is port on which we are exposing the application to
+
+After a few minutes, an external IP should be provisioned for the service. If you do `kubectl get services` right now you will see this:
+
+<img width="670" alt="Screen Shot 2023-03-26 at 12 36 00 AM" src="https://user-images.githubusercontent.com/25653204/227755528-0d7bc4ab-008b-4feb-ab34-42840cb4f209.png">
+
+Note that External-IP says pending as it's getting that ready.  Wait a few minutes for it to prepare that.
+
+
+
+View the service and external IP.
 
 Open the external IP in a browser tab to confirm the deployment is working.
 
