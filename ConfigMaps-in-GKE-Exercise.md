@@ -100,7 +100,7 @@ Let's create a configmap by running this command:
 kubectl create configmap animal-config --from-literal=dogs=10 --from-literal=cats=5
 ```
 
-These are basically some config settings that we have set - so now we need to use them.
+Note that `kubectl get all` will not display the configmap (perhaps a choice made to avoid clutter).  But, `kubectl get cm` or `kubectl get configmap` will display it!
 
 
 Now we will update the deployment YAML to create environment variables from this ConfigMap:
@@ -138,12 +138,9 @@ spec:
         - containerPort: 8080
 ```
 
-```
-
-
-```
-
+It should be clear that we are creating 2 env variables here that are each pulling 2 different values from the configmap - referencing the name and the key of the config.
 
  Add the following under the container image, at the same indentation level. If you are using copy and paste, you may have to correct some indentation. Just make sure that env starts at the same indentation level as the image directive above it.
-Re-apply the deployment.
+
+Re-apply the deployment via `kubectl apply -f deployment.yaml`
 Reload the web page, and the app should now display the environment variables.
