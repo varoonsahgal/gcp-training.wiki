@@ -144,3 +144,81 @@ It should be clear that we are creating 2 env variables here that are each pulli
 
 Re-apply the deployment via `kubectl apply -f deployment.yaml`
 Reload the web page, and the app should now display the environment variables.
+
+## final objective
+Finally, we want to use a ConfigMap to add a configuration file.
+
+In the cloud editor, create a new file called `animals.cfg` with the following contents:
+
+```
+catfood=kibble
+dogfood=mixer
+fussy_dog=derek
+latest_feed=10pm
+```
+
+Create a new ConfigMap called animal-configfile using the file you just created:
+
+```
+kubectl create configmap animal-configfile --from-file=animals.cfg
+```
+
+Update the deployment YAML to create a volume from this ConfigMap and mount it into the Pod:
+
+
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-deployment
+spec:
+  selector:
+    matchLabels:
+      app: flask
+  template:
+    metadata:
+      labels:
+        app: flask
+    spec:
+      containers:
+      - name: flask
+        image: gcr.io/<your-project-id>/flask-configmaps
+        env:
+          - name: NUM_DOGS
+            valueFrom: 
+              configMapKeyRef:
+                name: animal-config
+                key: dogs
+          - name: NUM_CATS
+            valueFrom: 
+              configMapKeyRef:
+                name: animal-config
+                key: cats
+        ports:
+        - containerPort: 8080
+        volumeMounts: 
+          - name: animal-configfile-volume
+            mountPath: /data
+      volumes:
+        - name: animal-configfile-volume
+          configMap:
+            name: animal-configfile 
+```
+
+
+
+Why do we create a volume?  To essentially persist some data - so although our pods are mortal, new pods can still use the same volume.
+
+
+
+
+Add the following under the container image, at the same indentation level. If you are using copy and paste, you may have to correct some indentation. Just make sure that volumeMounts starts at the same indentation level as the image directive above it.
+
+
+
+
+Now add the volume to the end of the YAML file. The volumes directive should start at the same indentation level as the containers directive:
+
+Re-apply the deployment.
+
+Reload the web page, and the app should now display the contents of the config file as well.
