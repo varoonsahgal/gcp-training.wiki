@@ -1,6 +1,14 @@
 In the Cloud Shell terminal, download the code for this lab from [GitHub](https://github.com/linuxacademy/content-google-certified-pro-cloud-developer).
 
-From the content-google-certified-pro-cloud-developer/flask-configmaps/ directory, use Cloud Build to create the container image. Note: Replace <your-project-id> with the ID of your project.
+cd into the  `content-google-certified-pro-cloud-developer/flask-configmaps/` directory of the cloned Github repository and then we will use Cloud Build to create the container image.
+
+Why are we using Cloud Build ?  Because it looks at the Dockerfile and source code and then creates the Docker image for the application. 
+
+To use Cloud Build, we will run this command: 
+
+
+
+ Note: Replace <your-project-id> with the ID of your project.
 
 Create a deployment.yaml file to deploy the app. Note: Replace <your-project-id> with the ID of your project:
 
