@@ -6,12 +6,21 @@ Why are we using Cloud Build ?  Because it looks at the Dockerfile and source co
 
 To use Cloud Build, we will run this command: 
 
+```
+gcloud builds submit --tag gcr.io/<your-project-id>/flask-configmaps
+```
 
+Say yes when it asks if you want to enable and retry - it's asking you because you haven't used gcloud builds in this project before.  It will likely give you an error, so go ahead and retry the command and run it again and it should succeed the second time.
 
- Note: Replace <your-project-id> with the ID of your project.
+Note that gcr.io is the google container registry.
 
-Create a deployment.yaml file to deploy the app. Note: Replace <your-project-id> with the ID of your project:
+Note: Replace <your-project-id> with the ID of your project.
 
+The gcloud command basically builds your application using the Dockerfile and creates the Docker image, and then puts the Docker image inside the GCR - the google container registry.
+
+Now, let's create a deployment.yaml file to deploy the app. Note: Replace <your-project-id> with the ID of your project:
+
+```
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -30,6 +39,8 @@ spec:
         image: gcr.io/<your-project-id>/flask-configmaps
         ports:
         - containerPort: 8080
+```
+
 Create the deployment.
 
 Create a load balancer service to expose the deployment.
