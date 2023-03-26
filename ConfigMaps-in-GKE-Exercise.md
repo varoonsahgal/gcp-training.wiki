@@ -73,7 +73,15 @@ After a few minutes, an external IP should be provisioned for the service. If yo
 
 <img width="670" alt="Screen Shot 2023-03-26 at 12 36 00 AM" src="https://user-images.githubusercontent.com/25653204/227755528-0d7bc4ab-008b-4feb-ab34-42840cb4f209.png">
 
-Note that External-IP says pending as it's getting that ready.  Wait a few minutes for it to prepare that.
+Note that External-IP says pending as it's getting that ready.  Wait a few minutes for it to prepare that and re-run the same command: `kubectl get services`.  You should now see an IP address like so:
+
+<img width="786" alt="Screen Shot 2023-03-26 at 12 42 40 AM" src="https://user-images.githubusercontent.com/25653204/227755727-978049f7-b078-4bd3-8f62-0827ebf07575.png">
+
+Grab the IP address and paste it in the browser and you will see a page that looks like this:
+
+
+<img width="484" alt="Screen Shot 2023-03-26 at 1 13 57 AM" src="https://user-images.githubusercontent.com/25653204/227756721-47d8f4cc-862d-4e81-bb44-a58df492bf8a.png">
+
 
 
 
@@ -85,6 +93,57 @@ Open the external IP in a browser tab to confirm the deployment is working.
 ## Use a ConfigMap to Add Environment Variables
 
 Create a new ConfigMap called animal-config using the literal values dogs=10 and cats=5.
-Update the deployment YAML to create environment variables from this ConfigMap. Add the following under the container image, at the same indentation level. If you are using copy and paste, you may have to correct some indentation. Just make sure that env starts at the same indentation level as the image directive above it.
+
+Let's create a configmap by running this command:
+
+```
+kubectl create configmap animal-config --from-literal=dogs=10 --from-literal=cats=5
+```
+
+These are basically some config settings that we have set - so now we need to use them.
+
+
+Now we will update the deployment YAML to create environment variables from this ConfigMap:
+
+
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-deployment
+spec:
+  selector:
+    matchLabels:
+      app: flask
+  template:
+    metadata:
+      labels:
+        app: flask
+    spec:
+      containers:
+      - name: flask
+        image: gcr.io/<your-project-id>/flask-configmaps
+        env:
+          - name: NUM_DOGS
+            valueFrom: 
+              configMapKeyRef:
+                name: animal-config
+                key: dogs
+          - name: NUM_CATS
+            valueFrom: 
+              configMapKeyRef:
+                name: animal-config
+                key: cats
+        ports:
+        - containerPort: 8080
+```
+
+```
+
+
+```
+
+
+ Add the following under the container image, at the same indentation level. If you are using copy and paste, you may have to correct some indentation. Just make sure that env starts at the same indentation level as the image directive above it.
 Re-apply the deployment.
 Reload the web page, and the app should now display the environment variables.
