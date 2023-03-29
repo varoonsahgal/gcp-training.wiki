@@ -94,4 +94,9 @@ A block scalar style allows you to define a multi-line string without having to 
 kubectl create -f ks-secret-config.yaml
 ```
 
-You may look at the fields by getting the secret in YAML, and then passing the config.yaml field through the decoder.
+3. You may look at the fields by getting the secret in YAML, and then passing the config.yaml field through the decoder.
+
+```
+kubectl get secret ks-secret-config -o yaml
+echo '[stored value here]' | base64 -d
+```
