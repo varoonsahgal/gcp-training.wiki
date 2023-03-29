@@ -54,6 +54,44 @@ type: Opaque
 echo '[stored value here]' | base64 -d
 ```
 
+You can clearly see how to decode something that's base64 encoded to retrieve the actual secret value!
+
 However, it is important to note that base64 encoding is not encryption - encoding is really just obfuscation, and the encoded data can be easily decoded by anyone who has access to the secret. So, you should avoid storing sensitive data in plain text in Kubernetes secrets, and use encryption tools like Hashicorp Vault or sealed secrets to protect sensitive data.
 
+So, in a real enterprise - this is not the method you would use for storing secrets.  You would typically use yamls.
 
+## Creating secrets through a YAML file
+
+1. Inside cloud editor, which you can find by going to "Open Editor":
+<img width="1164" alt="Screen Shot 2023-03-29 at 6 18 07 PM" src="https://user-images.githubusercontent.com/25653204/228680438-f05e9d0f-a7f8-4196-8b47-ce635e0eac6d.png">
+
+Create a new file called `ks-secret-config.yaml` with these contents:
+
+```
+apiVersion: v1
+kind: Secret
+metadata:
+  name: ks-secret-config
+type: Opaque
+stringData:
+  config.yaml: |-
+    apiUrl: https://ks.api.com/api/v1
+    username: admin
+    password: Autozonepwd@1
+```
+Also - what is the stringData field exactly? the stringData field is an alternative to the data field for creating a secret in a YAML file.
+
+The stringData field allows you to specify the key-value pairs of the secret using plain text strings instead of base64-encoded strings, as is the case with the data field. This means you can create secrets without having to manually encode the values in base64.
+
+
+In Kubernetes, the | symbol is used in YAML files to indicate a block scalar style for a string value.
+
+A block scalar style allows you to define a multi-line string without having to escape any special characters or using quotes. It is especially useful for storing long strings, such as certificates or private keys, as Kubernetes secrets.
+
+2. Then create the secret with:
+
+```
+kubectl create -f ks-secret-config.yaml
+```
+
+You may look at the fields by getting the secret in YAML, and then passing the config.yaml field through the decoder.
