@@ -31,6 +31,23 @@ kubectl get secret ks-user-pass -o yaml
 
 When you use the kubectl get command with the -o yaml option, it will output the resource(s) in YAML format. For example, if you run the command kubectl get pods my-pod -o yaml, it will output the YAML representation of the my-pod Pod resource.
 
+The output of the command should look something like this:
+
+```
+apiVersion: v1
+data:
+  password.txt: QXV0b3pvbmVwd2RAMQ==
+  username.txt: YWRtaW4=
+kind: Secret
+metadata:
+  creationTimestamp: "2023-03-29T21:35:13Z"
+  name: ks-user-pass
+  namespace: default
+  resourceVersion: "2958114"
+  uid: ae5db7e7-5df6-4436-a61f-7283647eeafb
+type: Opaque
+```
+
 5. Then you can decode the secret values with:
 
 ```
@@ -38,3 +55,5 @@ echo '[stored value here]' | base64 -d
 ```
 
 However, it is important to note that base64 encoding is not encryption - encoding is really just obfuscation, and the encoded data can be easily decoded by anyone who has access to the secret. So, you should avoid storing sensitive data in plain text in Kubernetes secrets, and use encryption tools like Hashicorp Vault or sealed secrets to protect sensitive data.
+
+
