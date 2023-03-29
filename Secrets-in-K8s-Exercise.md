@@ -108,9 +108,7 @@ Thus far, we have seen how to create secrets both from the command line and from
 Let's see how to do that:
 
 
-1.
-
-Secrets may be passed to pods through mounted volumes or through environment variables.
+1.  Secrets may be passed to pods through mounted volumes or through environment variables.
 
 The following is an example as to how volumeMounts specified in a pod's YAML file may be used:
 
@@ -157,18 +155,63 @@ Overall, this YAML file defines a Kubernetes Pod that runs a Busybox container a
 
 
 
-2. Then create the pod.
+2. Then, create the pod:
 
+```
 kubectl create -f ks-pod.yaml
+```
+
 After creating the pod, verify it is ready.
 
+```
 kubectl get pods
+```
 Once the pod is ready, exec a shell in the pod container.
 
+```
 kubectl exec -it ks-pod -- sh
+```
 Once you are inside the busybox container, lets have a look at our secrets.
 
+```
 cd /etc/ks-path
 ls -l
 cat config.yaml
+```
+
+## Pass Secrets to a pod through an environment variable.
+
+1. Now lets do an example where we can get these secrets through an environment variable.  Create a file named `ks-pod-env.yaml` with these contents:
+
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ks-pod-env
+spec:
+  containers:
+  - name: ks-pod-env
+    image: busybox
+    command:
+      - sleep
+      - "10000"
+    env:
+      - name: SECRET_CONFIG
+        valueFrom:
+          secretKeyRef:
+            name: ks-secret-config
+            key: config.yaml
+  restartPolicy: Never
+```
+
+Now lets create the pod.
+
+kubectl create -f ks-pod-env.yaml
+Lets go have a look.
+
+kubectl exec -it ks-pod-env -- sh
+And check our variable.
+
+echo $SECRET_CONFIG
+
  
