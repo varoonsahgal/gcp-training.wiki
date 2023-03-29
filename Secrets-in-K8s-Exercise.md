@@ -11,8 +11,9 @@ Then, kubectl can package these files into a 'Secret' object on the API server.
 kubectl create secret generic ks-user-pass --from-file=./username.txt --from-file=./password.txt
 ```
 
-A Generic Secret is a key-value pair where the key is the name of the data and the value is the sensitive information you want to store. 
+When you use the --from-literal or --from-file options to create a secret (as we clearly did above), kubectl encodes the secret data with base64 by default.
 
+A Generic Secret is a key-value pair where the key is the name of the data and the value is the sensitive information you want to store. 
 
 
 3. You can look up secrets with get and describe as follows:
@@ -28,10 +29,12 @@ kubectl describe secrets/ks-user-pass
 kubectl get secret ks-user-pass -o yaml
 ```
 
+When you use the kubectl get command with the -o yaml option, it will output the resource(s) in YAML format. For example, if you run the command kubectl get pods my-pod -o yaml, it will output the YAML representation of the my-pod Pod resource.
+
 5. Then you can decode the secret values with:
 
 ```
 echo '[stored value here]' | base64 -d
 ```
 
-
+However, it is important to note that base64 encoding is not encryption - encoding is really just obfuscation, and the encoded data can be easily decoded by anyone who has access to the secret. So, you should avoid storing sensitive data in plain text in Kubernetes secrets, and use encryption tools like Hashicorp Vault or sealed secrets to protect sensitive data.
