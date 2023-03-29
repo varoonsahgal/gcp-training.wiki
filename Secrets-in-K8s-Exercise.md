@@ -100,3 +100,75 @@ kubectl create -f ks-secret-config.yaml
 kubectl get secret ks-secret-config -o yaml
 echo '[stored value here]' | base64 -d
 ```
+
+## Utilizing secrets
+
+Thus far, we have seen how to create secrets both from the command line and from a YAML file - but the most important thing is that an application needs to consume and use that secret - ie how do we pass a database username and password stored as a secret to our pod (which encapsulates our application)?
+
+Let's see how to do that:
+
+
+1.
+
+Secrets may be passed to pods through mounted volumes or through environment variables.
+
+The following is an example as to how volumeMounts specified in a pod's YAML file may be used:
+
+Create a file with the contents of this file and name it ks-pod.yaml:
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ks-pod
+  namespace: default
+spec:
+  containers:
+  - name: ks-pod
+    image: busybox
+    command:
+      - sleep
+      - "10000"
+    volumeMounts:
+    - name: ks-path
+      mountPath: "/etc/ks-path"
+      readOnly: true
+  restartPolicy: Never
+  volumes:
+  - name: ks-path
+    secret:
+      secretName: ks-secret-config
+      items:
+      - key: config.yaml
+        path: config.yaml
+        mode: 400
+```
+
+What is this yaml doing exactly?
+
+The containers field specifies a single container named ks-pod that uses the Busybox image. The container will run a single command (sleep 10000) and will mount a volume named ks-path.
+
+The volumeMounts field specifies the details of how the volume should be mounted inside the container. In this case, the ks-path volume will be mounted at the path /etc/ks-path, and it will be read-only (readOnly: true).
+
+The volumes field specifies the details of the volume itself. In this case, the volume is defined as a Kubernetes secret (secret), with the name ks-secret-config. The items field specifies which specific key-value pairs from the secret should be mounted as files inside the container. 
+
+In this case, only a single file is being mounted (config.yaml) and it will be mounted at the same path inside the container (path: config.yaml). Additionally, the mode field specifies the file permissions for the mounted file (400, meaning read-only for the file owner).
+
+Overall, this YAML file defines a Kubernetes Pod that runs a Busybox container and mounts a Kubernetes secret as a read-only volume to provide additional configuration information.
+
+
+
+2. Then create the pod.
+
+kubectl create -f ks-pod.yaml
+After creating the pod, verify it is ready.
+
+kubectl get pods
+Once the pod is ready, exec a shell in the pod container.
+
+kubectl exec -it ks-pod -- sh
+Once you are inside the busybox container, lets have a look at our secrets.
+
+cd /etc/ks-path
+ls -l
+cat config.yaml
+ 
