@@ -1,3 +1,26 @@
+## Creating a cluster in GCP
+In this lab we will create a cluster in GKE - a service provided by GCP.
+
+## Projects in GCP
+Let's first talk a bit about projects in GCP.
+
+You will notice that when you login to your GCP account there is a default project already created for you.  Keep doing all you work in this class in that project.
+
+<img width="1021" alt="Screen Shot 2023-03-30 at 8 23 19 AM" src="https://user-images.githubusercontent.com/25653204/228834619-0bb14fd5-ae56-475d-99a5-4d5c0842d8f4.png">
+
+
+What's a project?  There's a few reasons why we would use a project:
+
+
+1. Organizational structure: Projects provide a way to organize resources within GCP. A project typically represents a single application or a group of related applications. This makes it easier to manage resources and access controls for specific teams or departments within an organization.
+
+2. Billing and cost management: Each GCP project is associated with a billing account, which allows you to manage costs and track spending for each project separately. This can be useful if you have multiple teams or departments using GCP resources, as it provides visibility into how much each team is spending.
+
+3. Resource isolation: Projects provide a way to isolate resources from each other. This is useful if you have multiple applications or teams sharing the same GCP account, as it helps prevent accidental resource deletion or modification.
+
+4. Access control: Projects allow you to set granular access controls for each resource within a project. This means that you can restrict access to specific resources based on user roles or permissions.
+
+
 Let's go ahead and create a cluster in GKE - search for GKE or Kubernetes Engine in the console search bar. 
 
 Go ahead and enable the Kubernetes engine API:
@@ -13,7 +36,7 @@ We will go with the standard option for now:
 
 <img width="663" alt="Screen Shot 2023-03-25 at 1 51 18 PM" src="https://user-images.githubusercontent.com/25653204/227733468-d0cbc66a-bf95-45a1-b002-bc16f4e10fc5.png">
 
-Leave all the defaults alone with the excpetion of changeing the name of the cluster to something like `<YourName-cluster>`
+Leave all the defaults alone with the exception of changeing the name of the cluster to something like `<YourName-cluster>`
 
 V: add image here…
 
@@ -27,9 +50,6 @@ V: add image here…
 
 
 ￼
-
-
-
 
 ## Connect to newly created k8s cluster from cloudshell in GCP
 
