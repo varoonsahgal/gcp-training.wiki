@@ -204,14 +204,21 @@ spec:
   restartPolicy: Never
 ```
 
-Now lets create the pod.
+Now go ahead and create the pod:
 
+```
 kubectl create -f ks-pod-env.yaml
+```
+
 Lets go have a look.
 
+```
 kubectl exec -it ks-pod-env -- sh
-And check our variable.
+```
 
+And finally, let's check our variable:
+
+```
 echo $SECRET_CONFIG
-
+```
  
