@@ -1,5 +1,5 @@
 ## Creating a cluster in GCP
-In this lab we will create a cluster in GKE - a service provided by GCP.
+In this lab we will create a cluster in GKE - a service provided by GCP.  We will also see how to deploy a microservice to our cluster and how to expose it via a service in kubernetes.
 
 ## Projects in GCP
 Let's first talk a bit about projects in GCP.
