@@ -1,8 +1,19 @@
-Let's go ahead and create a cluster in GKE - we will go with the standard option for now:
+Let's go ahead and create a cluster in GKE - search for GKE or Kubernetes Engine in the console search bar. 
+
+Go ahead and enable the Kubernetes engine API:
+
+<img width="1189" alt="Screen Shot 2023-03-30 at 8 15 16 AM" src="https://user-images.githubusercontent.com/25653204/228832718-012fff5b-0dd8-4e15-947b-668464a01542.png">
+
+Then create the Kubernetes cluster:
+
+<img width="784" alt="Screen Shot 2023-03-30 at 8 19 16 AM" src="https://user-images.githubusercontent.com/25653204/228833670-7c89af5b-f03a-4a3a-b119-9bc8ed61487f.png">
+
+
+We will go with the standard option for now:
 
 <img width="663" alt="Screen Shot 2023-03-25 at 1 51 18 PM" src="https://user-images.githubusercontent.com/25653204/227733468-d0cbc66a-bf95-45a1-b002-bc16f4e10fc5.png">
 
-Leave all the defaults alone here - EXCEPT, change the name of the cluster to something like `<YourName-cluster>`
+Leave all the defaults alone with the excpetion of changeing the name of the cluster to something like `<YourName-cluster>`
 
 V: add image here…
 
