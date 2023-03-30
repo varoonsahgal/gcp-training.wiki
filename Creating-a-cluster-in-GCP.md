@@ -54,12 +54,13 @@ Leave all the defaults alone with the exception of changeing the name of the clu
 
 1. Grab the project ID by clicking on the k8s project name up top:
 
+
+<img width="774" alt="Screen Shot 2023-03-30 at 8 33 19 AM" src="https://user-images.githubusercontent.com/25653204/228837066-78360877-5176-4978-8a11-32defa18f4dd.png">
+
 ￼
+2. Then, let’s do some work from Google Cloud shell - open it up and click on the terminal:
 
-
-2. Then, let’s do some work from Google Cloud shell - open it up and click on terminal:
-
-Go to cloud shell and type “gcloud config set project <your-project-id>” - this will set the context to our GCP project and we will work from there.
+Go to cloud shell and type “gcloud config set project <your-project-id>” - this will set the context to our GCP project and we will work from there.  Remember to grab and use the project id from step 1
 
 <img width="1330" alt="Screen Shot 2023-03-25 at 2 58 53 PM" src="https://user-images.githubusercontent.com/25653204/227736291-49fec3a7-75c1-4120-9c00-83a7e2df4cdd.png">
 
