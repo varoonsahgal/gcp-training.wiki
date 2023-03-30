@@ -38,8 +38,6 @@ We will go with the standard option for now:
 
 Leave all the defaults alone with the exception of changeing the name of the cluster to something like `<YourName-cluster>`
 
-V: add image here…
-
 > Note that selecting zonal cluster for location type will create a cluster in a single zone, so you will not have any redundancy.  That’s fine for our purposes here.
 
 
@@ -121,7 +119,7 @@ Note that at first the IP address for the service says <pending> b/c it takes ab
 
 Note that we can also do this `kubectl get services --watch` to keep an eye on the command - watch will keep running the same command intermittently (use CTRL-C to get out of it).
 
-8. You can also send a curl request to the IP address of the service as well (V: can we visit via the browser also??)
+8. You can also send a curl request to the IP address of the service as well
 So, something like this - where we grab the external IP address and then append the 8080 to it as well: `curl 34.173.79.153:8080`
 
 Then, you can also access the IP via the browser
