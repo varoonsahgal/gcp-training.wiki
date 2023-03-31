@@ -154,8 +154,8 @@ In the cloud editor, create a new file called `animals.cfg` with the following c
 ```
 catfood=kibble
 dogfood=mixer
-fussy_dog=derek
-latest_feed=10pm
+fussy_dog=sammy
+latest_feed=9pm
 ```
 
 Create a new ConfigMap called animal-configfile using the file you just created:
