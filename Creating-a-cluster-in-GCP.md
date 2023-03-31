@@ -99,7 +99,7 @@ And in order to do that we need both a deployment and a service, which we covere
 This command will create  a deployment based off a pre-existing Docker image that I have created for you:
 
 ```
-kubectl create deployment hello-world-rest-api --image=in28min/hello-world-rest-api:0.0.1.RELEASE
+kubectl create deployment hello-world-rest-api --image=varoon10/hello-world-api:0.0.1
 ```
 
 
