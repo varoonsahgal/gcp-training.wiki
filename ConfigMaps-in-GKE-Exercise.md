@@ -68,7 +68,7 @@ Run this command:
 ```
 kubectl expose deployment flask-deployment --port=80 --target-port=8080 --type=LoadBalancer
 ```
-Note that port 80 is the port on which the container runs internally and then 8080 is port on which we are exposing the application to
+Note that port 808- is the port on which the container runs internally and then 80 is the port on which we are exposing the application to
 
 After a few minutes, an external IP should be provisioned for the service. If you do `kubectl get services` right now you will see this:
 
