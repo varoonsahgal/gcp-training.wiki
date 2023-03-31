@@ -11,7 +11,7 @@ kind: Deployment
 metadata: 
   name: my-deployment 
 spec: 
-  replicas: 3 
+  replicas: 5 
   strategy: 
     type: Recreate 
   selector: 
@@ -97,8 +97,27 @@ OR
 * Clean-up: Delete the Deployment using the `kubectl delete` command.
 
 
+## Rollback
 
+Now, let’s update our deployment.yaml file to use nginx image instead of httpd inside the deployment.yaml file.  Go ahead and reapply the deployment file via `kubectl apply –f deployment.yaml`
 
+This is the equivalent of doing a new release for our application!
+
+Now, notice that a new replicaset has been created and the old one still remains
+
+The old one is there to allow us to roll back if we need to!
+
+Go to http://localhost:30001/ and you should see that it’s updated to use the nginx homepage!
+
+Notice that you never experienced any downtime – because K8s is gradually terminating the old Apache pods and replacing them with the new nginx pods – it’s not killing all 5 pods at once and then bringing up 5 new ones
+
+Also, notice that the old replicaset is still maintained – this is key for rollbacks!
+
+So, what if we want to rollback to our earlier deployment with the Apache container image?
+
+Simple!  
+
+Just run `kubectl rollout undo deployment apache-deployment`
 
 
 
