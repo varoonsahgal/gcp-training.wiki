@@ -117,7 +117,7 @@ So, what if we want to rollback to our earlier deployment with the Apache contai
 
 Simple!  
 
-Just run `kubectl rollout undo deployment apache-deployment`
+Just run `kubectl rollout undo deployment my-deployment`
 
 
 
