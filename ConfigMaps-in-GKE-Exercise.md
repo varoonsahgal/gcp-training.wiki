@@ -10,7 +10,7 @@ To use Cloud Build, we will run this command:
 gcloud builds submit --tag gcr.io/<your-project-id>/flask-configmaps
 ```
 
-Note: Replace <your-project-id> with the ID of your project.
+Note: Replace `<your-project-id>` with the ID of your project.
 
 
 Say yes when it asks if you want to enable and retry - it's asking you because you haven't used gcloud builds in this project before.  It will likely give you an error, so go ahead and retry the command and run it again and it should succeed the second time.
