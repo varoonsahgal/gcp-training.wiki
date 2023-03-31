@@ -1,6 +1,10 @@
-In the Cloud Shell terminal, download the code for this lab from [GitHub](https://github.com/linuxacademy/content-google-certified-pro-cloud-developer).
+In the Cloud Shell terminal, in your home directory (~) -  do a `git clone` of the code for this lab from [GitHub](https://github.com/varoonsahgal/configmap-exercise-k8s.git).
 
-cd into the  `content-google-certified-pro-cloud-developer/flask-configmaps/` directory of the cloned Github repository and then we will use Cloud Build to create the container image.
+```
+git clone https://github.com/varoonsahgal/configmap-exercise-k8s.git
+```
+
+cd into the  `configmap-exercise-k8s/flask-configmaps/` directory of the cloned Github repository and then we will use Cloud Build to create the container image.
 
 Why are we using Cloud Build ?  Because it looks at the Dockerfile and source code and then creates the Docker image for the application. 
 
