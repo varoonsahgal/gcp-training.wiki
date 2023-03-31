@@ -10,11 +10,12 @@ To use Cloud Build, we will run this command:
 gcloud builds submit --tag gcr.io/<your-project-id>/flask-configmaps
 ```
 
+Note: Replace <your-project-id> with the ID of your project.
+
+
 Say yes when it asks if you want to enable and retry - it's asking you because you haven't used gcloud builds in this project before.  It will likely give you an error, so go ahead and retry the command and run it again and it should succeed the second time.
 
 Note that gcr.io is the google container registry.
-
-Note: Replace <your-project-id> with the ID of your project.
 
 The gcloud command basically builds your application using the Dockerfile and creates the Docker image, and then puts the Docker image inside the GCR - the google container registry.
 
@@ -30,7 +31,7 @@ This gives us a nice IDE that looks like this:
 
 Create a new file in the same directory as the README-cloudshell.txt file and name it deployment.yaml:
 
-Note: Replace <your-project-id> with the ID of your project again:
+Note: Where it says image, replace <your-project-id> with the ID of your project again:
 
 ```
 apiVersion: apps/v1
@@ -60,7 +61,7 @@ Now apply the deployment by doing a `kubectl apply -f deployment.yaml`.
 Note that the deployment.yaml is grabbing the image from the GCR container registry - and it is able to do so because we just pushed the image there when we ran the `gcloud builds submit --tag gcr.io/<your-project-id>/flask-configmaps` command.
 
 
-Next, we want to expose our deployment - remember pods are not exposed by default! How do we expose a deployment? With `kubectl expose`, which will create a service for us.
+Next, we want to expose our deployment - remember pods are not exposed by default! How can we expose a deployment through the command line? With `kubectl expose`, which will create a service for us.
 
 Run this command:
 
