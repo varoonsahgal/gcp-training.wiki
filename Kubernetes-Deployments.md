@@ -107,7 +107,7 @@ Now, notice that a new replicaset has been created and the old one still remains
 
 The old one is there to allow us to roll back if we need to!
 
-Go to http://localhost:30001/ and you should see that it’s updated to use the nginx homepage!
+Go to your service URL and you should see that it’s updated to use the nginx homepage!
 
 Notice that you never experienced any downtime – because K8s is gradually terminating the old Apache pods and replacing them with the new nginx pods – it’s not killing all 5 pods at once and then bringing up 5 new ones
 
